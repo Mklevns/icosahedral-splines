@@ -9,6 +9,8 @@ Usage (writes lean/IcoFixed27.lean = hand-written head + generated certificates 
   python3 gen_fixed27.py > part && cat IcoFixed27_head.lean part > IcoFixed27.lean && rm part
   python3 gen_fixed27.py 1   # face 0 only, for quick tests
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 import sys
 from itertools import combinations
 

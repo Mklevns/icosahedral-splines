@@ -15,6 +15,8 @@ computed here exactly over Q(phi) as a finite union of affine subspaces.
 Every component of B that meets the open interior is reported; points are
 then checked directly (rank_tests).  All arithmetic is exact.
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 import re
 from fractions import Fraction as Q
 from itertools import product

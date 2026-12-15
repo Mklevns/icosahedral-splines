@@ -13,6 +13,8 @@ Written from the statements in the supplement, using our own Q(sqrt5) arithmetic
      independent modulo global quadratics (rank 3 mod the 6 globals).
   5. Exceptional-set lemma on the sample: Z lies in a face.
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 import itertools
 import os
 import sys

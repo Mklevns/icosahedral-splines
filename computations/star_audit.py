@@ -1,5 +1,5 @@
 """Independent audit of four C^1 closed tetrahedral stars, Python 3.10+, stdlib.
-Run with python star_audit.py. Use assertions (no -O). No certificate is read.
+Run with python star_audit.py. Assertions are the checks; running with -O is refused. No certificate is read.
 Coordinates are exact in Q(phi), phi^2=phi+1. All degree cutoffs are inclusive.
 
 Every interior face is the cone on a link edge ij. Its jump is L_ij^2 q_ij.
@@ -21,6 +21,8 @@ multiplicity before taking positive parts. 'graded' takes the positive parts
 separately in each homogeneous degree before summing. All totals are in
 dimensions, with multiplicity weighted by character degree.
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 from fractions import Fraction as Q
 from itertools import product, combinations, permutations
 from math import comb

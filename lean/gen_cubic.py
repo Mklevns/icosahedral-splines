@@ -4,6 +4,8 @@
 
 Usage: python3 gen_cubic.py
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 import contextlib
 import importlib.util
 import io

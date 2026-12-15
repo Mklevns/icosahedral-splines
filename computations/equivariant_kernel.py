@@ -16,6 +16,8 @@ their equations are linear.
 
 Usage: python equivariant_kernel.py d > eqk_d.sing; Singular -q eqk_d.sing
 """
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 import sys
 from itertools import combinations
 from math import comb

@@ -1,5 +1,7 @@
 """Exact arithmetic in Q(sqrt5) on pairs (a, b) = a + b*sqrt5, and the icosahedron vertices
 (cyclic shifts of (0, s, t*phi), s, t in (-1, 1), in the supplement's order)."""
+if not __debug__:
+    raise SystemExit("Run without -O: this script's checks are assert statements.")
 from fractions import Fraction as Fr
 
 HALF = Fr(1, 2)

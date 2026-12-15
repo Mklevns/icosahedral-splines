@@ -42,7 +42,7 @@ This produces three independent modes modulo the global quadratics. When H_i = 0
    - The C¹ condition across edge ij (faces ijk, ijl) is one scalar equation. Expanding v_l in the basis v_i, v_j, v_k by Cramer's rule gives coefficients det(v_l, v_j, v_k) = μ_e H_i and det(v_i, v_l, v_k) = μ_e H_j, with one constant μ_e = ±2 for both endpoints.
    - A row dependency then gives Σ_j u_ij p_j = 0 at the nine vertices off a face F ⊇ Z. That is M_F u = 0 for a **fixed** 27 × 27 matrix M_F, which does not depend on c. Its determinant is 8 536 064 + 13 811 712 φ ≠ 0.
    - So rank 30, dim of the homogeneous cubic splines = 26, and rank D₃ = 74.
-4. **All degrees.** The image of D_m lies in B_m = ker(⊕ J_i → (x,y,z)²), where J_i = (L_ij²) is the square of the ideal of the ray through p_i, and dim B_m = 11·C(m+2,2) − 36. B is generated in degree 3, and rank D₃ = dim B₃ = 74, so equality propagates to all m ≥ 3. Summing gives the formula.
+4. **All degrees.** The image of D_m lies in B_m = ker(⊕ J_i → (x,y,z)²), where J_i = (L_ij²) is the square of the ideal of the ray through p_i, and dim B_m = 11·C(m+2,2) − 36. B is generated in degrees 2 and 3, and R₁B₂ ⊆ B₃, so B_m = R_{m−3}B₃ for every m ≥ 3. The image of D is a submodule and rank D₃ = dim B₃ = 74, so the image of D_m contains R_{m−3}B₃ = B_m, and equality holds for all m ≥ 3. Summing gives the formula.
 
 ## 4. Verification status
 
