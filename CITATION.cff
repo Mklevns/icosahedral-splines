@@ -17,6 +17,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25243799
     description: Version 1.0.2
+  - type: doi
+    value: 10.5281/zenodo.25247815
+    description: Version 1.0.3
 repository-code: "https://github.com/Mklevns/icosahedral-splines"
 keywords: [multivariate splines, vertex star, icosahedron, cofactor matroid, Lean, Mathlib]
 abstract: >-
