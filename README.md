@@ -40,6 +40,7 @@ Lean 4.36.0 with Mathlib (pinned). Axioms: `propext`, `Classical.choice`, `Quot.
 ```sh
 cd lean && lake exe cache get && lake build        # Lean, about 2.5 min on top of the Mathlib cache
 python3 -I computations/verify_allcentres.py        # exact re-check of the supplement's lemmas, about 1 s
+python3 -I computations/gale_check.py               # the Gale-duality identities of NOTE §2a
 python3 supplement/check.py                         # the supplement's own checker (standard library only)
 ```
 

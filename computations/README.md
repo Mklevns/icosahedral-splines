@@ -19,5 +19,6 @@ Singular 4.4.1 with `ring r = (0,a),(cx,cy,cz),dp; minpoly = a^2-a-1;`, so `a` i
 | `rank_d3_points.sing` | rank D₃ = 74 at 27 interior centres |
 | `rank_d4_pts.*`, `rank_d5_pts.*` | rank D₄ = 129 and rank D₅ = 195 at four centres. These are the values the degree propagation predicts |
 | `verify_allcentres.py` | Independent exact re-check of the supplement's lemmas at six centres, with 0–3 exceptional vertices |
+| `gale_check.py` | Exact check of NOTE §2a: Σ p_i p′_iᵀ = 0, its localisation, the Gale basis, and the three c-independent stresses (standard library only) |
 
 Generated headers (`d2_header.sing`, `dm_header_*.sing`) are included so that each script runs as is.

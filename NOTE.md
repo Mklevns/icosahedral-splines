@@ -30,12 +30,30 @@ Adjacent vertices satisfy p_i·p_j = φ. So for any b ∈ ℝ³,
 
 This produces three independent modes modulo the global quadratics. When H_i = 0, the mode degenerates to the truncated power ½ max(0, p_i·(x − c))². The 20 centres where three pentagon planes meet are exactly the special orbit (φ−1)(±1,±1,±1), (0, ±1, ±(2−φ))-cyclic that appeared in a degree-54 minor computation.
 
+### 2a. A conceptual reason: the conjugate icosahedron is the Gale dual
+
+Let p′_i be the Galois conjugate of p_i (φ ↦ 1 − φ). Since φ(1 − φ) = −1, a coordinate check gives
+
+  Σ_i p_i p′_iᵀ = 0.   (G1)
+
+So the antipodally odd functions on the twelve vertices split orthogonally into {p_i·s} and {p′_i·b}, each of dimension 3. An odd function x satisfies Σ x_i p_i = 0 exactly when x_i = p′_i·b. Taking one vertex from each antipodal pair, the six conjugate vectors are a Gale dual of the six original ones: **the conjugate icosahedron parametrises the linear dependencies of the original.**
+
+Each vertex is adjacent to exactly one vertex of every other antipodal pair. So (G1) localises:
+
+  Σ_{j∼i} p_j p′_jᵀ = −p_i p′_iᵀ.   (G2)
+
+For a skew-symmetric 3 × 3 matrix A, put w_ij = p′_j·A p′_i on the edges. Then w is skew, and (G2) gives Σ_{j∼i} w_ij p_j = −p_i (p′_i·A p′_i) = 0. The row sums vanish too. Indeed Σ_{j∼i} p_j = √5 p_i, so by conjugation Σ_{j∼i} p′_j = −√5 p′_i, and Σ_{j∼i} w_ij = −√5 p′_i·A p′_i = 0. Together,
+
+  Σ_{j∼i} w_ij (p_j − c) = 0  for every c.
+
+These three stresses are independent row dependencies of (1) at **every** centre, because (1) has the row-dependency condition Σ_{j∼i} w_ij v_j = 0. So rank (1) ≤ 27 and dim S¹₂(Δ_c) ≥ 13 for all c at once, without the explicit modes. The upper bound, that there are no further dependencies, is step 2 of §3, which uses the same identity (G2). The identities are checked in exact arithmetic by `computations/gale_check.py`.
+
 ## 3. Proof outline
 
 1. **Exceptional set.** The vertices with H_i = 0 lie in a single face. Two of them can't be antipodal, and if p_i·p_j = −φ then the linear functional (p_i + p_j)·x is ≤ 2φ on I and < 2φ at interior points.
 2. **Quadratics: rank of (1) is 27.**
    - A row dependency w of (1) reduces, via step 1, to the c-independent system Σ_{j∼i} w_ij p_j = 0.
-   - With the Galois-conjugate icosahedron p′ (φ ↦ 1 − φ), the identity Σ_{j∼i} p_j p′_jᵀ = −p_i p′_iᵀ shows that the solutions are exactly w_ij = p′_j·A p′_i with A skew-symmetric.
+   - With the Galois-conjugate icosahedron p′ (φ ↦ 1 − φ), the identity (G2) of §2a, Σ_{j∼i} p_j p′_jᵀ = −p_i p′_iᵀ, shows that the solutions are exactly w_ij = p′_j·A p′_i with A skew-symmetric.
    - So there are exactly three dependencies.
 3. **Cubics: the 30 edge equations are independent.**
    - Parametrise the cubic pieces by g_i = T(v_i, v_i, ·) and t_f = T_f(v_i, v_j, v_k), 56 unknowns.
@@ -54,6 +72,7 @@ This produces three independent modes modulo the global quadratics. When H_i = 0
 | 3. Cramer step and rank 30 of the cubic edge system at every interior c (`cubic_independent`) | **Lean** |
 | Identification of homogeneous C¹ splines with systems (1) and (3): dim 𝒮₂ = 9, dim 𝒮₃ = 26 (`finrank_Spl2`, `finrank_Spl3`) | **Lean** |
 | Homogeneous decomposition: dim S¹₂ = 13, dim S¹₃ = 39 (`finrank_S1le2`, `finrank_S1le3`) | **Lean** |
+| §2a. Identities (G1), (G2), the Gale basis, and three c-independent stresses | Exact computation over ℤ[φ] (`computations/gale_check.py`) |
 | 4. Propagation to all degrees | Paper; exact ranks of D₄ (129) and D₅ (195) at four centres agree |
 | rank D₂ = 27 in the jump formulation, every interior c | Independent exact proof: a degree-54 minor of D₂ splits into 29 planes, plus an I_h-orbit argument (Singular, `computations/`) |
 | rank D₃ = 74 in the jump formulation | Exact at 27 centres, including all special points (Singular) |
@@ -71,6 +90,7 @@ The Lean proofs use Lean 4.36.0 and Mathlib, with axioms `propext`, `Classical.c
 The author used AI systems throughout.
 - The exact computations, the Lean formalisation and these notes were produced with Anthropic's Claude.
 - The all-centres argument (`supplement/`) was produced with OpenAI's ChatGPT, then re-checked independently: by separate exact code (`computations/verify_allcentres.py`) and by the Lean files.
+- The Gale-duality explanation in §2a was proposed by OpenAI's ChatGPT, in follow-up work on the pentakis dodecahedron: identity (G1), its localisation (G2), and reading the conjugate icosahedron as the Gale dual of the six axes. The observation that the row sums also vanish, which makes the three stresses independent of c, was added while checking it with Claude. All of §2a is verified by `computations/gale_check.py`.
 - Every claim above is either machine-checked or labelled as a paper argument. The paper arguments still need expert review.
 
 ## References
