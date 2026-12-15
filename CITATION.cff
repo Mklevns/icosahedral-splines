@@ -4,7 +4,7 @@ title: "C¹ splines on the icosahedral vertex star with a displaced centre: proo
 authors:
   - alias: Mklevns
 date-released: 2026-12-15
-version: 1.0.1
+version: 1.0.2
 license: Apache-2.0
 doi: 10.5281/zenodo.25240992
 identifiers:
