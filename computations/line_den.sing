@@ -1,0 +1,17 @@
+< "d2_line.sing";
+module S = std(syz(M));
+matrix Km = matrix(S);
+intvec piv = 1, 14, 30;   // edges (0,1), (3,8), (10,11)
+matrix KF[3][3]; int ra, sa;
+for (ra = 1; ra <= 3; ra++) { for (sa = 1; sa <= 3; sa++) { KF[ra,sa] = Km[piv[ra],sa]; } }
+poly Dl = det(KF);
+"deg det of pivot block:", deg(Dl);
+list F = factorize(Dl);
+int kk; for (kk = 2; kk <= size(F[1]); kk++) { "  factor deg", deg(F[1][kk]), "mult", F[2][kk]; }
+// all 3x3 minors of Km: gcd
+poly G0 = 0; int i1, i2, i3; matrix T[3][3];
+for (i1 = 1; i1 <= 28; i1 = i1 + 3) { for (i2 = i1+1; i2 <= 29; i2 = i2 + 4) { for (i3 = i2+1; i3 <= 30; i3 = i3 + 5) {
+  for (sa = 1; sa <= 3; sa++) { T[1,sa] = Km[i1,sa]; T[2,sa] = Km[i2,sa]; T[3,sa] = Km[i3,sa]; }
+  G0 = gcd(G0, det(T)); } } }
+"degree of gcd of sampled 3x3 minors:", deg(G0);
+quit;

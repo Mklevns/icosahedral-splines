@@ -1,0 +1,13 @@
+< "d2_header.sing";
+proc rk(number x, number y, number z) { matrix Mc = subst(subst(subst(M,cx,x),cy,y),cz,z); return(rank(Mc)); }
+number al = 1/(2*a-1);
+"origin:", rk(0,0,0);
+"pentagon-plane centre of vertex 0 (c = p0/sqrt5):", rk(al*P[1][1], al*P[1][2], al*P[1][3]);
+"pentagon plane of vertex 0, off-centre (c = p0/sqrt5 + (1/10) e_x, e_x is perpendicular to p0):", rk(al*P[1][1] + 1/10, al*P[1][2], al*P[1][3]);
+"pentagon plane of vertex 4, generic point:";
+// p4 = (-1, a, 0); in-plane directions: (a,1,0) and (0,0,1)
+rk(al*P[5][1] + (1/7)*a, al*P[5][2] + 1/7, al*P[5][3] + 2/9);
+"plane cz = 0, generic point (1/5, -1/3, 0):", rk(1/5, -1/3, 0);
+"plane cz = 0 through 4 vertices; point (2/7, 1/9, 0):", rk(2/7, 1/9, 0);
+"generic interior point (1/7, -2/9, 1/11):", rk(1/7, -2/9, 1/11);
+quit;

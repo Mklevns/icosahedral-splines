@@ -1,0 +1,1 @@
+proc kd(matrix MM, number x, number y, number z) { matrix Mc = subst(subst(subst(MM,cx,x),cy,y),cz,z); return(ncols(MM) - rank(Mc)); }

@@ -1,0 +1,19 @@
+LIB "matrix.lib";
+< "d2_header.sing";
+string sS = read("kernel36_syz.txt");
+execute("module S = " + sS + ";");
+"generators:", ncols(S);
+"M*S == 0:", size(module(M*matrix(S))) == 0;
+matrix S1 = subst(subst(subst(matrix(S),cx,1/7),cy,-2/9),cz,1/11);
+"rank of all 27 at a centre:", rank(S1);
+intvec pick = 1; int g; matrix T;
+for (g = 2; g <= ncols(S); g++) {
+  if (size(pick) < 3) {
+    T = submat(S1, 1..30, intvec(pick, g));
+    if (rank(T) == size(pick) + 1) { pick = pick, g; }
+  }
+}
+"picked:", pick;
+int k; for (k = 1; k <= 3; k++) { "degree of pick", k, deg(S[pick[k]]); }
+write(":w picked.txt", string(pick));
+quit;

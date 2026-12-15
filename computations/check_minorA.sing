@@ -1,0 +1,18 @@
+LIB "matrix.lib";
+< "d2_header.sing";
+string s1 = read("minorA.txt"); execute("poly Dg = " + s1 + ";");
+list F = factorize(Dg);
+poly pr = 1; int mk; for (mk = 1; mk <= size(F[1]); mk++) { pr = pr * F[1][mk]^int(leadcoef(F[2][mk])); }
+"product of factors equals minor:", pr == Dg;
+int lin = 1; for (mk = 2; mk <= size(F[1]); mk++) { if (deg(F[1][mk]) != 1) { lin = 0; } } "all non-constant factors linear:", lin, " distinct planes:", size(F[1]) - 1;
+intvec cols; int ee, nn; nn = 0; for (ee = 1; ee <= 30; ee++) { if (ee != 1 && ee != 14 && ee != 30) { nn++; cols[nn] = ee; } }
+intvec RA = 1,7,13,19,25,31,37,43,49,55,61,2,8,14,20,26,32,38,44,50,56,4,10,16,22,28,34;
+matrix A = submat(M, RA, cols);
+list cs = list(list(1/3,-2/7,5/11), list(-3/13, 1/17, 2/19), list(2/5*a, -1/9, 1/4));
+int ii; matrix Ac; poly v1, v2;
+for (ii = 1; ii <= size(cs); ii++) {
+  Ac = subst(subst(subst(A,cx,cs[ii][1]),cy,cs[ii][2]),cz,cs[ii][3]);
+  v1 = det(Ac); v2 = subst(subst(subst(Dg,cx,cs[ii][1]),cy,cs[ii][2]),cz,cs[ii][3]);
+  "point", ii, ": direct det equals polynomial:", v1 == v2, " nonzero:", v1 != 0;
+}
+quit;

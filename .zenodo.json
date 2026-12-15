@@ -1,0 +1,8 @@
+{
+  "title": "C¹ splines on the icosahedral vertex star with a displaced centre: proofs, computations and Lean formalisation",
+  "upload_type": "software",
+  "creators": [{"name": "Mklevns"}],
+  "description": "For every interior position of the central vertex of the icosahedral vertex star, the dimension of C¹ splines of degree d is 30·C(d+1,3) − 10·C(d+3,3) + 36d + 11 (d ≥ 2), three more than generic in degree 2. The repository contains a short note, exact computations over Q(φ), and Lean 4 / Mathlib formalisations of the exceptional-set lemma, the quadratic rank (conjugate-icosahedron step), the fixed 27×27 determinant and the cubic Cramer step. Developed with AI assistance (Claude, ChatGPT); see README.",
+  "license": "Apache-2.0",
+  "keywords": ["multivariate splines", "vertex star", "icosahedron", "cofactor matroid", "Lean", "Mathlib"]
+}

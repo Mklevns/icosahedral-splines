@@ -1,0 +1,36 @@
+ring rX = (0,a),(cx,cy,cz,X,Y,Z),(dp(3),dp(3));
+minpoly = a^2-a-1;
+list P = list((0+(0)*a),(-1+(0)*a),(0+(-1)*a)),list((-1+(0)*a),(0+(-1)*a),(0+(0)*a)),list((0+(-1)*a),(0+(0)*a),(-1+(0)*a)),list((0+(0)*a),(-1+(0)*a),(0+(1)*a)),list((-1+(0)*a),(0+(1)*a),(0+(0)*a)),list((0+(1)*a),(0+(0)*a),(-1+(0)*a)),list((0+(0)*a),(1+(0)*a),(0+(-1)*a)),list((1+(0)*a),(0+(-1)*a),(0+(0)*a)),list((0+(-1)*a),(0+(0)*a),(1+(0)*a)),list((0+(0)*a),(1+(0)*a),(0+(1)*a)),list((1+(0)*a),(0+(1)*a),(0+(0)*a)),list((0+(1)*a),(0+(0)*a),(1+(0)*a));
+proc crs(list u, list v) { return(list(u[2]*v[3]-u[3]*v[2], u[3]*v[1]-u[1]*v[3], u[1]*v[2]-u[2]*v[1])); }
+intmat Ed[30][2] = 1,2,1,3,1,6,1,7,1,8,2,3,2,4,2,8,2,9,3,5,3,7,3,9,4,8,4,9,4,10,4,12,5,7,5,9,5,10,5,11,6,7,6,8,6,11,6,12,7,11,8,12,9,10,10,11,10,12,11,12;
+// monomials in X,Y,Z of degree m and m-2
+ideal rowm, colm; int i1, i2, nm;
+for (i1 = 4; i1 >= 0; i1--) { for (i2 = 4 - i1; i2 >= 0; i2--) { rowm = rowm, X^i1*Y^i2*Z^(4-i1-i2); } }
+rowm = rowm[2..ncols(rowm)];
+for (i1 = 2; i1 >= 0; i1--) { for (i2 = 2 - i1; i2 >= 0; i2--) { colm = colm, X^i1*Y^i2*Z^(2-i1-i2); } }
+colm = colm[2..ncols(colm)];
+int nr = ncols(rowm); int nc = ncols(colm);
+matrix MX[12*nr][30*nc];
+int ed, k, t, q, w, iv, jv; list u, v, N; poly L, f; matrix Cf;
+list C = cx, cy, cz;
+for (ed = 1; ed <= 30; ed++) {
+  iv = Ed[ed,1]; jv = Ed[ed,2]; u = P[iv]; v = P[jv];
+  for (k = 1; k <= 3; k++) { u[k] = u[k] - C[k]; v[k] = v[k] - C[k]; }
+  N = crs(u, v); L = N[1]*X + N[2]*Y + N[3]*Z;
+  for (q = 1; q <= nc; q++) {
+    f = L^2 * colm[q];
+    Cf = coef(f, X*Y*Z);  // row 1: monomials in X,Y,Z; row 2: their coefficients
+    for (w = 1; w <= ncols(Cf); w++) {
+      for (t = 1; t <= nr; t++) {
+        if (rowm[t] == Cf[1,w]) {
+          MX[nr*(iv-1)+t, nc*(ed-1)+q] = Cf[2,w];
+          MX[nr*(jv-1)+t, nc*(ed-1)+q] = -Cf[2,w];
+        }
+      }
+    }
+  }
+}
+ring r = (0,a),(cx,cy,cz),dp;
+minpoly = a^2-a-1;
+matrix M = imap(rX, MX);
+

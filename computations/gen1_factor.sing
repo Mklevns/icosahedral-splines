@@ -1,0 +1,12 @@
+< "d2_header.sing";
+string sS = read("kernel36_syz.txt");
+execute("module S = " + sS + ";");
+vector w0 = S[1];
+int e, okc; okc = 0; poly nE; list F;
+for (e = 1; e <= 30; e++) {
+  u = P[Ed[e,1]]; v = P[Ed[e,2]]; N = crs(u, v);
+  nE = N[1]*cx + N[2]*cy + N[3]*cz;          // n_e . c = det(p_i, p_j, c)
+  if (reduce(w0[e], std(ideal(nE))) == 0) { okc++; }
+}
+"entries divisible by n_e.c:", okc, "of 30";
+quit;

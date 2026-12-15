@@ -1,0 +1,19 @@
+< "dm_header_3.sing";
+proc rk(number x, number y, number z) { matrix Mc = subst(subst(subst(M,cx,x),cy,y),cz,z); return(rank(Mc)); }
+number f = a - 1; number g2 = 2 - a;
+list pts = list(list(0,0,0));
+int s1, s2, s3;
+for (s1 = -1; s1 <= 1; s1 = s1 + 2) { for (s2 = -1; s2 <= 1; s2 = s2 + 2) { for (s3 = -1; s3 <= 1; s3 = s3 + 2) {
+  pts = insert(pts, list(s1*f, s2*f, s3*f), size(pts)); } } }
+for (s1 = -1; s1 <= 1; s1 = s1 + 2) { for (s2 = -1; s2 <= 1; s2 = s2 + 2) {
+  pts = insert(pts, list(0, s1, s2*g2), size(pts));
+  pts = insert(pts, list(s1, s2*g2, 0), size(pts));
+  pts = insert(pts, list(s2*g2, 0, s1), size(pts)); } }
+// random interior centres (all well inside: norm < 1.2, inradius about 1.51)
+pts = insert(pts, list(1/7,-2/9,1/11), size(pts)); pts = insert(pts, list(2/5,1/3,-1/4), size(pts));
+pts = insert(pts, list(-3/4,1/5,2/7), size(pts)); pts = insert(pts, list(1/2*a, -1/3, 1/6), size(pts));
+pts = insert(pts, list(0, 0, 1), size(pts)); pts = insert(pts, list(-1/3*a, 1/2, -2/3), size(pts));
+"points:", size(pts);
+int ii; intvec ranks; for (ii = 1; ii <= size(pts); ii++) { ranks[ii] = rk(pts[ii][1], pts[ii][2], pts[ii][3]); }
+"D3 ranks:", ranks;
+quit;

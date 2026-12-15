@@ -1,0 +1,35 @@
+ring r = (0,a),(cx,cy,cz,y1,y2,y3),dp; minpoly = a^2-a-1;
+list P = list((0+(0)*a),(-1+(0)*a),(0+(-1)*a)),list((-1+(0)*a),(0+(-1)*a),(0+(0)*a)),list((0+(-1)*a),(0+(0)*a),(-1+(0)*a)),list((0+(0)*a),(-1+(0)*a),(0+(1)*a)),list((-1+(0)*a),(0+(1)*a),(0+(0)*a)),list((0+(1)*a),(0+(0)*a),(-1+(0)*a)),list((0+(0)*a),(1+(0)*a),(0+(-1)*a)),list((1+(0)*a),(0+(-1)*a),(0+(0)*a)),list((0+(-1)*a),(0+(0)*a),(1+(0)*a)),list((0+(0)*a),(1+(0)*a),(0+(1)*a)),list((1+(0)*a),(0+(1)*a),(0+(0)*a)),list((0+(1)*a),(0+(0)*a),(1+(0)*a));
+intmat Ed[30][2] = 1,2,1,3,1,6,1,7,1,8,2,3,2,4,2,8,2,9,3,5,3,7,3,9,4,8,4,9,4,10,4,12,5,7,5,9,5,10,5,11,6,7,6,8,6,11,6,12,7,11,8,12,9,10,10,11,10,12,11,12;
+
+proc crs(list u, list v) { return(list(u[2]*v[3]-u[3]*v[2], u[3]*v[1]-u[1]*v[3], u[1]*v[2]-u[2]*v[1])); }
+proc dt(list u, list v) { return(u[1]*v[1]+u[2]*v[2]+u[3]*v[3]); }
+proc lin(number s, list u, number t, list v) { return(list(s*u[1]+t*v[1], s*u[2]+t*v[2], s*u[3]+t*v[3])); }
+proc plin(poly s, list u, poly t, list v) { return(list(s*u[1]+t*v[1], s*u[2]+t*v[2], s*u[3]+t*v[3])); }
+list C = cx,cy,cz; list Yv = y1,y2,y3;
+number R2 = 2+a;                 // |p_i|^2
+number al = 1/(2*a-1);           // alpha = 1/sqrt5
+int bad = 0; int checked = 0;
+int i, j, e, n; list pi, pj, uj, cp, z, zp, N; poly D, lhs, rhs;
+for (e = 1; e <= nrows(Ed); e++) {
+ for (n = 1; n <= 2; n++) {
+  i = Ed[e,n]; j = Ed[e,3-n];
+  pi = P[i]; pj = P[j];
+  if (dt(pi,pi) != R2) { "radius fails", i; bad++; }
+  if (dt(pi,pj) != al*R2) { "neighbour dot fails", i, j; bad++; }
+  uj = lin(1, pj, -al, pi);                     // u_j in p_i^perp
+  cp = plin(1, C, -dt(C,pi)/R2, pi);            // c_perp
+  N = crs(plin(1,pi,-1,C), plin(1,pj,-1,C));    // (p_i - c) x (p_j - c)
+  z = crs(Yv, plin(1,pi,-1,C));                 // z = y x (p_i - c)
+  zp = plin(1, z, -dt(z,pi)/R2, pi);            // z_perp
+  D = R2 - dt(pi,C);
+  lhs = D*dt(N,Yv);
+  // D * (u_j - s_i) . z_perp,  s_i = (1-alpha) R^2 c_perp / D
+  rhs = D*dt(uj,zp) - (1-al)*R2*dt(cp,zp);
+  if (lhs - rhs != 0) { "claim A fails at", i, j; bad++; }
+  checked++;
+ }
+}
+"pairs checked:", checked, "failures:", bad;
+quit;
+

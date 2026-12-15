@@ -1,0 +1,12 @@
+< "d2_header.sing";
+// keep rows X^2, XY, Y^2 (k = 1, 2, 4) of each vertex: same kernel over Q(a)(c)
+matrix M36[36][ncols(M)];
+int vv, kk; intvec keep = 1,2,4;
+for (vv = 0; vv < 12; vv++) { for (kk = 1; kk <= 3; kk++) { M36[3*vv+kk, 1..ncols(M)] = M[6*vv+keep[kk], 1..ncols(M)]; } }
+int t0 = timer;
+module S = syz(M36);
+"generators:", ncols(S), "time:", timer - t0;
+int g; for (g = 1; g <= ncols(S); g++) { "gen", g, "degree", deg(S[g]); }
+"M*S == 0 on full 72 rows:", size(module(M*matrix(S))) == 0;
+write(":w kernel36_syz.txt", S);
+quit;

@@ -1,0 +1,60 @@
+global minor degree: 54 terms: 11374 det time: 114
+factor time: 1
+factor 1 deg 1 mult 1
+cx+(a-2)*cy+(a)
+factor 2 deg 1 mult 1
+cx+(a-2)*cy+(-a)
+factor 3 deg 1 mult 1
+cx+(-a)*cy+(a)
+factor 4 deg 1 mult 1
+cx+(a)*cy+(-a)
+factor 5 deg 1 mult 1
+cx+(-a+2)*cy+(a)
+factor 6 deg 1 mult 1
+cz-1
+factor 7 deg 1 mult 1
+cx+(-a+1)*cz+1
+factor 8 deg 1 mult 1
+cx+(a+1)*cz+(-2*a-1)
+factor 9 deg 1 mult 1
+cx+(a+1)*cz+(2*a+1)
+factor 10 deg 1 mult 1
+cx+(a-1)*cz-1
+factor 11 deg 1 mult 1
+cx+(-a-1)*cz+(-2*a-1)
+factor 12 deg 1 mult 1
+cx+cy-cz+(-a-1)
+factor 13 deg 1 mult 1
+cx-cy+cz+(-a-1)
+factor 14 deg 1 mult 1
+cx-cy+cz+(a+1)
+factor 15 deg 1 mult 1
+cx-cy-cz+(a+1)
+factor 16 deg 1 mult 1
+cx-cy-cz+(-a-1)
+factor 17 deg 1 mult 1
+cy+(a-2)*cz
+factor 18 deg 1 mult 1
+cy+(a-2)*cz+(a)
+factor 19 deg 1 mult 1
+cy+(-a)*cz+(-a)
+factor 20 deg 1 mult 1
+cy+(-a+2)*cz+(a)
+factor 21 deg 1 mult 2
+cy+(a-2)*cz+(-a)
+factor 22 deg 1 mult 2
+cy+(a)*cz+(a)
+factor 23 deg 1 mult 2
+cy+(-a+2)*cz+(-a)
+factor 24 deg 1 mult 3
+cy+(a)*cz+(-a)
+factor 25 deg 1 mult 4
+cz+(-a)
+factor 26 deg 1 mult 4
+cz+(a)
+factor 27 deg 1 mult 4
+cy+(-a)*cz+(a)
+factor 28 deg 1 mult 6
+cz+1
+factor 29 deg 1 mult 7
+cz

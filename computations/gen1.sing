@@ -1,0 +1,13 @@
+< "d2_header.sing";
+string sS = read("kernel36_syz.txt");
+execute("module S = " + sS + ";");
+vector w0 = S[1];
+"terms per entry:"; int k; intvec nt; for (k = 1; k <= 30; k++) { nt[k] = size(w0[k]); } nt;
+"value at c = 0:"; subst(subst(subst(w0,cx,0),cy,0),cz,0);
+"factorisation of entries 1, 2, 30:";
+for (k = 1; k <= 30; k = k + 29) { list F = factorize(w0[k]); int j; for (j = 2; j <= size(F[1]); j++) { "  entry", k, "factor deg", deg(F[1][j]), "mult", F[2][j]; } kill F; kill j; }
+list F2 = factorize(w0[2]); int j2; for (j2 = 2; j2 <= size(F2[1]); j2++) { "  entry 2 factor deg", deg(F2[1][j2]), "mult", F2[2][j2]; }
+// common factor of all entries
+poly gg = w0[1]; for (k = 2; k <= 30; k++) { gg = gcd(gg, w0[k]); } "gcd of entries degree:", deg(gg);
+write(":w gen1.txt", w0);
+quit;

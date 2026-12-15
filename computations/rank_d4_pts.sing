@@ -1,0 +1,8 @@
+< "dm_header_4.sing";
+list pts = list(1/7,-2/9,1/11), list(2/5,1/3,-1/4), list(a-1,a-1,a-1), list(0,0,0);
+int ii; matrix Mc;
+for (ii = 1; ii <= size(pts); ii++) {
+  Mc = subst(M, cx, pts[ii][1]); Mc = subst(Mc, cy, pts[ii][2]); Mc = subst(Mc, cz, pts[ii][3]);
+  print("D_4 point " + string(ii) + " rank " + string(rank(Mc)) + " of " + string(nrows(Mc)) + "x" + string(ncols(Mc)));
+}
+quit;

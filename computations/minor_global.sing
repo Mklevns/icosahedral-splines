@@ -1,0 +1,15 @@
+LIB "matrix.lib";
+< "d2_header.sing";
+intvec cols; int ee, nn; nn = 0; for (ee = 1; ee <= 30; ee++) { if (ee != 1 && ee != 14 && ee != 30) { nn++; cols[nn] = ee; } }
+intvec RA = 1,7,13,19,25,31,37,43,49,55,61,2,8,14,20,26,32,38,44,50,56,4,10,16,22,28,34;
+matrix A = submat(M, RA, cols);
+int t0 = timer;
+poly Dg = det(A);
+"global minor degree:", deg(Dg), "terms:", size(Dg), "det time:", timer - t0;
+write(":w minorA.txt", Dg);
+t0 = timer;
+list F = factorize(Dg);
+"factor time:", timer - t0;
+int mk; for (mk = 2; mk <= size(F[1]); mk++) { "factor", mk-1, "deg", deg(F[1][mk]), "mult", F[2][mk]; if (deg(F[1][mk]) <= 2) { F[1][mk]; } }
+write(":w minorA_factors.txt", F);
+quit;

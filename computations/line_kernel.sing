@@ -1,0 +1,6 @@
+< "d2_line.sing";
+module S = std(syz(M));
+"generators:", ncols(S);
+int g; for (g = 1; g <= ncols(S); g++) { "gen", g, "degree in t", deg(S[g]); }
+"rank:", rank(M);
+quit;

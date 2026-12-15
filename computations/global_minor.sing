@@ -1,0 +1,13 @@
+< "d2_header.sing";
+string sS = read("kernel36_syz.txt");
+execute("module S = " + sS + ";");
+intvec piv = 1, 14, 30; intvec gsel = 1, 2, 3;
+matrix KF[3][3]; int ra, sa;
+for (ra = 1; ra <= 3; ra++) { for (sa = 1; sa <= 3; sa++) { KF[ra,sa] = S[gsel[sa]][piv[ra]]; } }
+int t0 = timer;
+poly Dg = det(KF);
+"global minor degree:", deg(Dg), "terms:", size(Dg), "time", timer - t0;
+list F = factorize(Dg);
+int kk; for (kk = 2; kk <= size(F[1]); kk++) { "factor", kk-1, "deg", deg(F[1][kk]), "mult", F[2][kk]; if (deg(F[1][kk]) <= 2) { F[1][kk]; } }
+write(":w global_minor_factors.txt", F);
+quit;
