@@ -1,5 +1,7 @@
 # C¹ splines on the icosahedral vertex star with a displaced centre
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25240992.svg)](https://doi.org/10.5281/zenodo.25240992)
+
 Cone the 20 faces of the regular icosahedron to **any** interior point c. The space of C¹ piecewise polynomials of degree ≤ d on the resulting 20 tetrahedra then has dimension
 
   30·C(d+1, 3) − 10·C(d+3, 3) + 36d + 11   (d ≥ 2),
@@ -53,4 +55,4 @@ Claims not machine-checked are marked as paper arguments. Expert review is welco
 
 ## Licence and citation
 
-Code (Lean, Python, Singular): Apache-2.0 (`LICENSE`). Text (`*.md`): CC-BY-4.0 (`LICENSE-docs`). See `CITATION.cff` for citation details.
+Code (Lean, Python, Singular): Apache-2.0 (`LICENSE`). Text (`*.md`): CC-BY-4.0 (`LICENSE-docs`). Cite as: Mklevns, *C¹ splines on the icosahedral vertex star with a displaced centre: proofs, computations and Lean formalisation*, Zenodo, [doi:10.5281/zenodo.25240992](https://doi.org/10.5281/zenodo.25240992) (concept DOI, all versions; v1.0.1 is [doi:10.5281/zenodo.25240993](https://doi.org/10.5281/zenodo.25240993)). See `CITATION.cff` for details.

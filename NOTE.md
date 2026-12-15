@@ -1,6 +1,6 @@
 # Centre-independent dimensions of C¹ splines on the icosahedral vertex star
 
-*Mklevns, December 2026. Draft note, not peer-reviewed. The machine-checked parts are in `lean/`; see "Verification status" for which steps are proved in Lean, which are checked by exact computation, and which are paper arguments.*
+*Mklevns, December 2026. Archived at Zenodo, [doi:10.5281/zenodo.25240992](https://doi.org/10.5281/zenodo.25240992). Draft note, not peer-reviewed. The machine-checked parts are in `lean/`; see "Verification status" for which steps are proved in Lean, which are checked by exact computation, and which are paper arguments.*
 
 ## 1. Result
 

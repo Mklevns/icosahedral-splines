@@ -3,9 +3,17 @@ message: "If you use this work, please cite it as below."
 title: "C¹ splines on the icosahedral vertex star with a displaced centre: proofs, computations and Lean formalisation"
 authors:
   - alias: Mklevns
-date-released: 2026-12-14
-version: 0.1.0
+date-released: 2026-12-15
+version: 1.0.1
 license: Apache-2.0
+doi: 10.5281/zenodo.25240992
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25240992
+    description: Concept DOI (all versions, resolves to the latest)
+  - type: doi
+    value: 10.5281/zenodo.25240993
+    description: Version 1.0.1
 repository-code: "https://github.com/Mklevns/icosahedral-splines"
 keywords: [multivariate splines, vertex star, icosahedron, cofactor matroid, Lean, Mathlib]
 abstract: >-
