@@ -28,7 +28,7 @@ Lean 4.36.0 with Mathlib (pinned). Axioms: `propext`, `Classical.choice`, `Quot.
 | Path | Contents |
 |---|---|
 | `NOTE.md` | The short note |
-| `lean/` | Standalone Lake project with the four formalisations; see `lean/README.md` |
+| `lean/` | Standalone Lake project with seven modules: shared definitions, the exceptional-set lemma, the fixed determinant, the quadratic rank, the cubic Cramer step, the spline-to-system reductions, and the dimensions 13 and 39; see `lean/README.md` |
 | `supplement/` | The all-centres proof supplement and its standalone checker |
 | `computations/` | Exact computations over Q(φ): Singular scripts with outputs, and Python (`verify_allcentres.py`, `star_audit.py`, …) |
 | `notes/` | Dated working notes: the longer write-up, status table and literature check. `R-centred-star.md` covers the centred case |
