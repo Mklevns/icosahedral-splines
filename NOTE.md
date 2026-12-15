@@ -53,7 +53,7 @@ This produces three independent modes modulo the global quadratics. When H_i = 0
 | 3. Fixed determinant, all 20 faces (`fixed27_det_ne_zero`) | **Lean** |
 | 3. Cramer step and rank 30 of the cubic edge system at every interior c (`cubic_independent`) | **Lean** |
 | Identification of homogeneous C¹ splines with systems (1) and (3): dim 𝒮₂ = 9, dim 𝒮₃ = 26 (`finrank_Spl2`, `finrank_Spl3`) | **Lean** |
-| Splitting of S¹_d into homogeneous parts about c | Paper (standard) |
+| Homogeneous decomposition: dim S¹₂ = 13, dim S¹₃ = 39 (`finrank_S1le2`, `finrank_S1le3`) | **Lean** |
 | 4. Propagation to all degrees | Paper; exact ranks of D₄ (129) and D₅ (195) at four centres agree |
 | rank D₂ = 27 in the jump formulation, every interior c | Independent exact proof: a degree-54 minor of D₂ splits into 29 planes, plus an I_h-orbit argument (Singular, `computations/`) |
 | rank D₃ = 74 in the jump formulation | Exact at 27 centres, including all special points (Singular) |

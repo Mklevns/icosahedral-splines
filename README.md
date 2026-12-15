@@ -17,7 +17,7 @@ independently of c: 13, 39, 105, 231, … For a generic vertex star the quadrati
 | The fixed 27 × 27 determinant is nonzero for all 20 faces | Lean (`lean/IcoFixed27.lean`) |
 | Cubic edge system has rank 30 at every interior centre (Cramer step) | Lean (`lean/IcoCubic.lean`, `cubic_independent`) |
 | C¹ splines ↔ the gradient and trilinear systems: homogeneous splines have dimension 9 (deg 2) and 26 (deg 3) | Lean (`lean/IcoReduction.lean`, `finrank_Spl2`, `finrank_Spl3`) |
-| Splitting into homogeneous parts about c, so dim S¹₂ = 13 and dim S¹₃ = 39 | Paper (standard: every interior face passes through c) |
+| Homogeneous decomposition: dim S¹₂(Δ_c) = 13 and dim S¹₃(Δ_c) = 39 | Lean (`lean/IcoTotal.lean`, `finrank_S1le2`, `finrank_S1le3`) |
 | Propagation to all degrees | Paper argument; exact ranks of D₄ and D₅ agree at four centres (`computations/`) |
 | rank D₂ = 27, jump formulation, every interior centre | Independent exact proof in Singular (`computations/`, `notes/WRITEUP.md` §3) |
 
